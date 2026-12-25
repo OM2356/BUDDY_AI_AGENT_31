@@ -1,0 +1,34 @@
+# Buddy with its own PostgreSQL database: npm run setup && docker compose up --build
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: buddy
+      POSTGRES_DB: buddy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run "npm run setup" first}
+    volumes:
+      - buddy-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U buddy -d buddy"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      # The database is only reachable inside this private network, so TLS is not needed.
+      DATABASE_URL: postgresql://buddy:${POSTGRES_PASSWORD}@db:5432/buddy?sslmode=disable
+    ports:
+      - "${HOST_PORT:-3000}:3000"
+
+volumes:
+  buddy-db:

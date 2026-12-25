@@ -1,0 +1,14 @@
+{
+  "name": "Buddy Elder AI",
+  "short_name": "Buddy",
+  "description": "Everyday companion, scam shield and reminders for older adults and their families.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#1F5E4B",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
